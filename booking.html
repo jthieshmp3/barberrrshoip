@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gladiators Barber Studio | High-Value Package Builder & Online Booking</title>
+  
+  <!-- SEO & Styling -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="index.css">
+  
+  <!-- canvas-confetti trigger library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    /* Wizard specific styling additions */
+    .wizard-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      margin-top: 100px;
+      align-items: flex-start;
+    }
+    
+    .wizard-step-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid var(--border-glass);
+      padding: 40px;
+      border-radius: var(--radius-md);
+      margin-bottom: 32px;
+      transition: var(--transition-smooth);
+      position: relative;
+    }
+
+    .wizard-step-card.active {
+      border-color: var(--neon-cyan);
+      box-shadow: var(--glow-cyan);
+    }
+
+    .step-badge {
+      position: absolute;
+      top: -15px;
+      left: 32px;
+      background: var(--neon-cyan);
+      color: var(--bg-pure);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      box-shadow: var(--glow-cyan);
+      text-transform: uppercase;
+    }
+
+    .step-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.4rem;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      margin-top: 8px;
+    }
+
+    .barber-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .barber-card-option {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-glass);
+      padding: 20px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: var(--transition-smooth);
+    }
+
+    .barber-card-option:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .barber-card-option.selected {
+      border-color: var(--neon-cyan);
+      background: rgba(0, 245, 255, 0.03);
+    }
+
+    .barber-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .barber-status-pill {
+      font-size: 0.65rem;
+      padding: 2px 8px;
+      border-radius: 50px;
+      background: rgba(57, 255, 20, 0.1);
+      border: 1px solid var(--neon-green);
+      color: var(--neon-green);
+    }
+
+    .barber-status-pill.booked {
+      background: rgba(255, 0, 127, 0.1);
+      border-color: var(--neon-pink);
+      color: var(--neon-pink);
+    }
+
+    /* Form Fields */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group-full {
+      grid-column: 1 / -1;
+    }
+
+    .input-field {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1.5px solid var(--border-glass);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.9rem;
+      transition: var(--transition-smooth);
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 10px rgba(0, 245, 255, 0.15);
+    }
+
+    .textarea-field {
+      resize: none;
+      height: 100px;
+    }
+
+    /* Date Slot Grid */
+    .time-slot-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .time-slot-option {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-glass);
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      text-align: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .time-slot-option:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .time-slot-option.selected {
+      border-color: var(--neon-cyan);
+      background-color: var(--neon-cyan);
+      color: var(--bg-pure);
+      box-shadow: var(--glow-cyan);
+    }
+
+    /* Success Takeover Screen */
+    .success-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-pure);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .success-card {
+      max-width: 520px;
+      padding: 40px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--neon-green);
+      border-radius: var(--radius-md);
+      box-shadow: var(--glow-green);
+    }
+
+    .success-card i {
+      font-size: 3.5rem;
+      color: var(--neon-green);
+      text-shadow: var(--glow-green);
+      margin-bottom: 24px;
+    }
+
+    .success-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Swaying Bubbles -->
+  <div class="bg-animation-container" id="barberBubblesContainer"></div>
+
+  <!-- Header -->
+  <header class="header scrolled">
+    <div class="container">
+      <a href="index.html" class="logo">
+        GLADIATORS <span>STUDIO</span>
+      </a>
+      
+      <nav class="nav-menu">
+        <ul class="nav-links">
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="index.html#transformations">Transformations</a></li>
+          <li><a href="index.html#barbers">Barbers</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      
+      <div class="header-actions">
+        <div class="live-status" id="liveStatusPill">
+          <span class="status-dot"></span>
+          <span id="liveStatusText">Checking hours...</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Wizard Content -->
+  <main class="container">
+    <div class="wizard-grid">
+      
+      <!-- Left Forms Column -->
+      <div class="wizard-steps-container">
+        
+        <!-- Step 1: Select Services -->
+        <div class="wizard-step-card active" id="stepCard1">
+          <span class="step-badge">Step 01</span>
+          <h3 class="step-title">Choose Your Treatments</h3>
+          
+          <div class="calc-grid" id="bookingServicesGrid">
+            <!-- Dynamically populated core items with custom checkboxes -->
+          </div>
+        </div>
+
+        <!-- Step 2: Choose Barber -->
+        <div class="wizard-step-card" id="stepCard2">
+          <span class="step-badge">Step 02</span>
+          <h3 class="step-title">Select Your Craft Barber</h3>
+          
+          <div class="barber-cards-grid" id="bookingBarberGrid">
+            <!-- Dynamically populated barber options with status badges -->
+          </div>
+        </div>
+
+        <!-- Step 3: Pick Date & Time -->
+        <div class="wizard-step-card" id="stepCard3">
+          <span class="step-badge">Step 03</span>
+          <h3 class="step-title">Select Time & Moment</h3>
+          
+          <div class="form-grid">
+            <div class="form-group-full">
+              <label for="inputDate"><i class="fa-solid fa-calendar"></i> Appointment Date</label>
+              <input type="date" id="inputDate" class="input-field" style="margin-top:8px;">
+            </div>
+          </div>
+          
+          <div style="margin-top: 24px;">
+            <label><i class="fa-solid fa-clock"></i> Available Slots</label>
+            <div class="time-slot-grid" id="bookingTimeGrid">
+              <!-- Dynamically populated 30-min intervals -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4: Client Info -->
+        <div class="wizard-step-card" id="stepCard4">
+          <span class="step-badge">Step 04</span>
+          <h3 class="step-title">Finalize Your details</h3>
+          
+          <form class="form-grid" id="bookingDetailsForm" onsubmit="event.preventDefault();">
+            <div class="form-group">
+              <label for="customerName">Full Name *</label>
+              <input type="text" id="customerName" class="input-field" placeholder="E.g. Jack Tan" required style="margin-top:6px;">
+            </div>
+            
+            <div class="form-group">
+              <label for="customerPhone">WhatsApp Phone *</label>
+              <input type="tel" id="customerPhone" class="input-field" placeholder="E.g. +60164483954" required style="margin-top:6px;">
+            </div>
+
+            <div class="form-group-full" style="margin-top: 12px;">
+              <label for="customerEmail">Email Address *</label>
+              <input type="email" id="customerEmail" class="input-field" placeholder="E.g. jack@gmail.com" required style="margin-top:6px;">
+            </div>
+
+            <div class="form-group-full" style="margin-top: 12px;">
+              <label for="specialRequests">Special Requests (Optional)</label>
+              <textarea id="specialRequests" class="input-field textarea-field" placeholder="Allergies, style references, razor-fade preference..." style="margin-top:6px;"></textarea>
+            </div>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Right Invoice Column -->
+      <aside class="calc-receipt" style="top: 100px;">
+        <div>
+          <h3 class="receipt-title">Appointment Summary</h3>
+          <ul class="receipt-list" id="receiptSummaryList">
+            <!-- Dynamically populated selections -->
+          </ul>
+          
+          <div class="receipt-promo-alert" id="receiptPromoAlert" style="display: none;">
+            <!-- Dynamically populated Seremban/Penang bundle alert -->
+          </div>
+
+          <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-glass); border-radius: var(--radius-sm); padding:16px; margin-bottom: 24px; font-size:0.8rem; line-height: 1.5; color: var(--text-secondary);">
+            <div style="margin-bottom:8px;"><i class="fa-solid fa-user-circle text-neon"></i> <span id="summaryBarber">Select a barber</span></div>
+            <div style="margin-bottom:8px;"><i class="fa-solid fa-calendar-alt text-neon"></i> <span id="summaryDate">Select a date</span></div>
+            <div><i class="fa-solid fa-clock text-neon"></i> <span id="summaryTime">Select a slot</span></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="receipt-total">
+            <span class="receipt-total-label">Est. Total</span>
+            <span class="receipt-total-val" id="receiptTotalVal">RM0</span>
+          </div>
+          
+          <button class="btn btn-neon btn-book-now" id="btnSubmitBooking" disabled>
+            <i class="fa-solid fa-paper-plane"></i> Confirm Appointment
+          </button>
+          
+          <button class="btn btn-outline" id="btnWhatsAppBackup" style="width: 100%; margin-top: 12px; display: none;">
+            <i class="fab fa-whatsapp"></i> Double-Verify via WhatsApp
+          </button>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Fullscreen Success Takeover Overlay -->
+  <div class="success-overlay" id="successOverlay">
+    <div class="success-card">
+      <i class="fa-solid fa-circle-check"></i>
+      <h2 class="success-title">Seat Reserved! ⚡</h2>
+      <p style="color: var(--text-secondary); margin-bottom: 24px; font-size: 0.95rem; line-height: 1.6;">
+        Your Gladiators slot request has been sent to our Google Sheets scheduler.<br/>
+        Booking ID: <strong id="successBookingId" class="text-neon" style="font-family: monospace;">GL-2026-XXX</strong>
+      </p>
+      
+      <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-glass); border-radius: var(--radius-sm); padding: 20px; margin-bottom: 32px; font-size: 0.85rem; line-height: 1.6; text-align: left;">
+        <div><i class="fa-solid fa-user text-neon"></i> Client: <span id="successClient" style="color:var(--text-primary);"></span></div>
+        <div style="margin-top:6px;"><i class="fa-solid fa-scissors text-neon"></i> Services: <span id="successServices" style="color:var(--gold);"></span></div>
+        <div style="margin-top:6px;"><i class="fa-solid fa-calendar-alt text-neon"></i> Date/Time: <span id="successDateTime" style="color:var(--text-primary);"></span></div>
+        <div style="margin-top:6px;"><i class="fa-solid fa-coins text-neon"></i> Bill Total: <span id="successTotal" style="color:var(--neon-green); font-weight:bold;"></span></div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <button class="btn btn-neon" id="btnSuccessWhatsApp" style="width:100%;">
+          <i class="fab fa-whatsapp"></i> Send WhatsApp Confirmation
+        </button>
+        <a href="index.html" class="btn btn-outline" style="width:100%;">Return to Home Page</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="booking.js"></script>
+</body>
+</html>

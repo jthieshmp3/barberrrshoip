@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gladiators Barber Studio — Administrative Control Center</title>
+  
+  <!-- Modern Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Chart.js for visualization analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- canvas-confetti trigger library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  
+  <!-- Admin Custom Styling -->
+  <style>
+    :root {
+      --bg-pure: #050507;
+      --bg-deep: #0B0B0E;
+      --bg-card: rgba(18, 18, 22, 0.8);
+      --neon-green: #39FF14;
+      --neon-cyan: #00F5FF;
+      --neon-pink: #FF007F;
+      --gold: #D4C5A4;
+      
+      --text-primary: #FAFAFC;
+      --text-secondary: #B2B2BC;
+      --text-muted: #62626F;
+      
+      --border-glass: rgba(255, 255, 255, 0.08);
+      --glow-green: 0 0 25px rgba(57, 255, 20, 0.2);
+      --glow-cyan: 0 0 25px rgba(0, 245, 255, 0.2);
+      
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-pure);
+      color: var(--text-primary);
+      font-family: 'Outfit', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 0%, #11141A 0%, var(--bg-pure) 70%);
+    }
+
+    /* ════════════════════════════════════════
+         SECURITY PASSCODE GATE
+         ════════════════════════════════════════ */
+    #auth-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-pure);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .auth-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-glass);
+      border-radius: var(--radius-md);
+      padding: 40px;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.6);
+      position: relative;
+    }
+
+    .auth-card::before {
+      content: '';
+      position: absolute;
+      top: -1.5px;
+      left: -1.5px;
+      right: -1.5px;
+      bottom: -1.5px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--neon-cyan), transparent, var(--neon-green));
+      z-index: -1;
+      opacity: 0.2;
+    }
+
+    .auth-logo-wrapper img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 2px solid var(--neon-cyan);
+      box-shadow: var(--glow-cyan);
+      margin-bottom: 24px;
+    }
+
+    .auth-card h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      text-transform: uppercase;
+      font-size: 1.5rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .auth-subtitle {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--neon-cyan);
+      letter-spacing: 0.1em;
+      margin-bottom: 32px;
+    }
+
+    .pin-input-group {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    #admin-pin-field {
+      flex-grow: 1;
+      background: rgba(0,0,0,0.4);
+      border: 1.5px solid var(--border-glass);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-family: 'Space Mono', monospace;
+      color: var(--text-primary);
+      font-size: 1.1rem;
+      text-align: center;
+      letter-spacing: 0.3em;
+    }
+
+    #admin-pin-field:focus {
+      outline: none;
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 10px rgba(0, 245, 255, 0.15);
+    }
+
+    .btn-auth-submit {
+      background: var(--neon-cyan);
+      border: none;
+      color: var(--bg-pure);
+      border-radius: var(--radius-sm);
+      width: 50px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--glow-cyan);
+      transition: var(--transition-smooth);
+    }
+
+    .btn-auth-submit:hover {
+      box-shadow: 0 0 25px var(--neon-cyan);
+      background-color: #FFFFFF;
+      color: #000000;
+    }
+
+    .auth-error-msg {
+      color: var(--neon-pink);
+      font-size: 0.8rem;
+      margin-top: 8px;
+    }
+
+    /* ════════════════════════════════════════
+         DASHBOARD CORE STRUCTURE
+         ════════════════════════════════════════ */
+    #admin-dashboard-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px solid var(--border-glass);
+      padding-bottom: 24px;
+      margin-bottom: 40px;
+    }
+
+    .admin-brand-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .admin-brand-group h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.6rem;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+
+    .portal-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--neon-green);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .live-stats-banner {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(57, 255, 20, 0.05);
+      border: 1px solid var(--border-neon);
+      border-radius: 50px;
+      padding: 8px 16px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--neon-green);
+    }
+
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      background-color: var(--neon-green);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--neon-green);
+      animation: pulseDot 2s infinite;
+    }
+
+    .btn-refresh, .btn-logout {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-glass);
+      color: var(--text-primary);
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-refresh:hover {
+      border-color: var(--neon-cyan);
+      color: var(--neon-cyan);
+      box-shadow: var(--glow-cyan);
+    }
+
+    .btn-logout:hover {
+      border-color: var(--neon-pink);
+      color: var(--neon-pink);
+      box-shadow: 0 0 15px rgba(255, 0, 127, 0.2);
+    }
+
+    /* KPI Grid */
+    .kpi-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid var(--border-glass);
+      padding: 24px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .kpi-icon-wrapper {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+
+    .kpi-icon-wrapper.sales { background: rgba(57,255,20,0.06); border: 1px solid rgba(57,255,20,0.2); color: var(--neon-green); }
+    .kpi-icon-wrapper.bookings { background: rgba(0,245,255,0.06); border: 1px solid rgba(0,245,255,0.2); color: var(--neon-cyan); }
+    .kpi-icon-wrapper.ticket { background: rgba(212,197,164,0.06); border: 1px solid rgba(212,197,164,0.2); color: var(--gold); }
+    .kpi-icon-wrapper.guests { background: rgba(255,0,127,0.06); border: 1px solid rgba(255,0,127,0.2); color: var(--neon-pink); }
+
+    .kpi-info-block .t-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+
+    .kpi-info-block h3 {
+      font-family: 'Space Mono', monospace;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .trend-feedback {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .trend-feedback.positive {
+      color: var(--neon-green);
+    }
+
+    /* Charts Section */
+    .analytics-layout-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .analytics-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-glass);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border-glass);
+      padding-bottom: 16px;
+    }
+
+    .card-header-bar h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      text-transform: uppercase;
+      font-size: 1.1rem;
+      letter-spacing: 0.05em;
+    }
+
+    .card-header-bar .t-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-family: 'Space Mono', monospace;
+    }
+
+    .chart-canvas-container {
+      position: relative;
+      width: 100%;
+      height: 260px;
+    }
+
+    /* Bookings Database section */
+    .bookings-control-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-glass);
+      border-radius: var(--radius-md);
+      padding: 32px;
+    }
+
+    .table-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      gap: 20px;
+    }
+
+    .toolbar-search-wrapper {
+      position: relative;
+      flex-grow: 1;
+      max-width: 480px;
+    }
+
+    .toolbar-search-wrapper i {
+      position: absolute;
+      top: 50%;
+      left: 16px;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    #bookings-search-input {
+      width: 100%;
+      background: rgba(0,0,0,0.3);
+      border: 1.5px solid var(--border-glass);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px 12px 48px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.9rem;
+      transition: var(--transition-smooth);
+    }
+
+    #bookings-search-input:focus {
+      outline: none;
+      border-color: var(--neon-cyan);
+    }
+
+    .toolbar-filters {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .range-filter-tabs {
+      display: flex;
+      background: rgba(0,0,0,0.3);
+      border: 1px solid var(--border-glass);
+      border-radius: 50px;
+      padding: 3px;
+    }
+
+    .tab-filter-btn {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .tab-filter-btn.active {
+      background-color: var(--neon-cyan);
+      color: var(--bg-pure);
+      box-shadow: var(--glow-cyan);
+    }
+
+    .btn-export-csv {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-glass);
+      color: var(--gold);
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-export-csv:hover {
+      border-color: var(--gold);
+      box-shadow: 0 0 15px rgba(212, 197, 164, 0.2);
+    }
+
+    /* luxury Database Table styling */
+    .table-responsive-wrapper {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .luxury-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .luxury-table th {
+      border-bottom: 1.5px solid var(--border-glass);
+      padding: 16px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .luxury-table td {
+      border-bottom: 1px solid var(--border-glass);
+      padding: 18px 16px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      vertical-align: middle;
+    }
+
+    .luxury-table tbody tr:hover td {
+      background-color: rgba(255, 255, 255, 0.01);
+    }
+
+    .td-guest-name {
+      display: block;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .td-guest-contact {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .td-services-tag {
+      background: rgba(212, 197, 164, 0.06);
+      border: 1px solid rgba(212, 197, 164, 0.15);
+      color: var(--gold);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      display: inline-block;
+      max-width: 220px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .td-datetime-main {
+      display: block;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .td-datetime-sub {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .td-datetime-sub i {
+      color: var(--neon-cyan);
+    }
+
+    /* Soft status badges */
+    .status-badge-soft {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 50px;
+      letter-spacing: 0.05em;
+    }
+
+    .status-badge-soft.pending { background: rgba(0, 245, 255, 0.08); border: 1px solid rgba(0, 245, 255, 0.2); color: var(--neon-cyan); }
+    .status-badge-soft.verified { background: rgba(57, 255, 20, 0.08); border: 1px solid rgba(57, 255, 20, 0.2); color: var(--neon-green); }
+    .status-badge-soft.rejected { background: rgba(255, 0, 127, 0.08); border: 1px solid rgba(255, 0, 127, 0.2); color: var(--neon-pink); }
+
+    /* Action Buttons */
+    .td-action-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-table-action {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border-glass);
+      background: rgba(255,255,255,0.02);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-table-action.approve:hover:not(:disabled) { background: var(--neon-green); border-color: var(--neon-green); color: var(--bg-pure); box-shadow: var(--glow-green); }
+    .btn-table-action.reject:hover:not(:disabled) { background: var(--neon-pink); border-color: var(--neon-pink); color: var(--bg-pure); box-shadow: 0 0 10px rgba(255, 0, 127, 0.4); }
+    .btn-table-action.whatsapp:hover { background: #25D366; border-color: #25D366; color: #FFFFFF; box-shadow: 0 0 10px rgba(37, 211, 102, 0.4); }
+    
+    .btn-table-action:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    /* Loader elements */
+    .spinning-loader {
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .admin-table-spinner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .admin-table-spinner svg {
+      animation: spin 1s linear infinite;
+      stroke: var(--neon-cyan);
+    }
+
+    /* Empty State */
+    .table-empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: var(--text-muted);
+      gap: 12px;
+    }
+
+    .table-empty-state i {
+      font-size: 2.2rem;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 992px) {
+      .kpi-cards-grid { grid-template-columns: repeat(2, 1fr); }
+      .analytics-layout-grid { grid-template-columns: 1fr; }
+      .table-toolbar { flex-direction: column; align-items: flex-start; }
+      .toolbar-search-wrapper { max-width: 100%; }
+    }
+    
+    @media (max-width: 576px) {
+      .kpi-cards-grid { grid-template-columns: 1fr; }
+      .admin-header { flex-direction: column; gap: 20px; text-align: center; }
+      .header-controls { flex-direction: column; width: 100%; }
+      .live-stats-banner { width: 100%; justify-content: center; }
+      .btn-refresh, .btn-logout { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════
+       PIN GATE SECURE AUTH OVERLAY
+       ════════════════════════════════════════ -->
+  <div id="auth-overlay">
+    <div class="auth-card">
+      <div class="auth-logo-wrapper">
+        <div style="width:80px; height:80px; border-radius:50%; background:#101014; display:flex; align-items:center; justify-content:center; margin: 0 auto 24px; border:2px solid var(--neon-cyan); box-shadow:var(--glow-cyan);">
+          <i class="fa-solid fa-scissors" style="font-size:2.2rem; color:var(--neon-cyan);"></i>
+        </div>
+      </div>
+      <h2>Gladiators Studio</h2>
+      <p class="auth-subtitle">Owner Control center</p>
+      
+      <form id="auth-form" onsubmit="handleAuthSubmit(event)">
+        <div class="pin-input-group">
+          <input type="password" id="admin-pin-field" maxlength="4" placeholder="ENTER PORTAL PIN" autocomplete="off" autofocus>
+          <button type="submit" class="btn-auth-submit"><i class="fa-solid fa-unlock-keyhole"></i></button>
+        </div>
+        <p class="auth-error-msg" id="auth-error-label" style="display: none;">Invalid PIN. Please try again.</p>
+      </form>
+      
+      <div style="color:var(--text-muted); font-size:0.7rem; margin-top:24px; text-transform:uppercase; letter-spacing:0.05em;">
+        <i class="fa-solid fa-shield-halved"></i> SECURE 256-BIT WEB UTILITY
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════
+       ADMIN PORTAL MAIN VIEW (Initially hidden)
+       ════════════════════════════════════════ -->
+  <div id="admin-dashboard-container" style="display: none;">
+    
+    <!-- Premium Header -->
+    <header class="admin-header">
+      <div class="admin-brand-group">
+        <div style="width:48px; height:48px; border-radius:50%; background:#101014; display:flex; align-items:center; justify-content:center; border:1.5px solid var(--neon-green); box-shadow:var(--glow-green);">
+          <i class="fa-solid fa-scissors" style="font-size:1.3rem; color:var(--neon-green);"></i>
+        </div>
+        <div>
+          <h1>Gladiators Studio</h1>
+          <span class="portal-tag">Administrative Portal &bull; Seremban 2 / Penang</span>
+        </div>
+      </div>
+      
+      <!-- Session Status Controls -->
+      <div class="header-controls">
+        <div class="live-stats-banner">
+          <span class="pulse-dot"></span>
+          <span id="live-time-label">LIVE DATABASES STREAM</span>
+        </div>
+        <button type="button" class="btn-refresh" onclick="fetchLiveBookingRecords()"><i class="fa-solid fa-rotate-right"></i> Refresh</button>
+        <button type="button" class="btn-logout" onclick="handlePortalLogout()"><i class="fa-solid fa-lock"></i> Lock</button>
+      </div>
+    </header>
+
+    <main>
+      
+      <!-- KPI Cards Summary Grid -->
+      <section class="kpi-cards-grid">
+        <div class="kpi-card">
+          <div class="kpi-icon-wrapper sales"><i class="fa-solid fa-chart-line"></i></div>
+          <div class="kpi-info-block">
+            <span class="t-label">Estimated Sales</span>
+            <h3 id="kpi-sales-revenue">RM 0.00</h3>
+            <p class="trend-feedback positive"><i class="fa-solid fa-arrow-trend-up"></i> Live calculation</p>
+          </div>
+        </div>
+        
+        <div class="kpi-card">
+          <div class="kpi-icon-wrapper bookings"><i class="fa-solid fa-calendar-check"></i></div>
+          <div class="kpi-info-block">
+            <span class="t-label">Total Slots</span>
+            <h3 id="kpi-bookings-count">0</h3>
+            <p class="trend-feedback">Booked sessions total</p>
+          </div>
+        </div>
+        
+        <div class="kpi-card">
+          <div class="kpi-icon-wrapper ticket"><i class="fa-solid fa-receipt"></i></div>
+          <div class="kpi-info-block">
+            <span class="t-label">Average Spend</span>
+            <h3 id="kpi-average-spend">RM 0.00</h3>
+            <p class="trend-feedback">Per ticket estimate</p>
+          </div>
+        </div>
+        
+        <div class="kpi-card">
+          <div class="kpi-icon-wrapper guests"><i class="fa-solid fa-users"></i></div>
+          <div class="kpi-info-block">
+            <span class="t-label">Unique Clients</span>
+            <h3 id="kpi-active-guests">0</h3>
+            <p class="trend-feedback">Unique WhatsApp accounts</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Charts layout -->
+      <section class="analytics-layout-grid">
+        <!-- Area Line Chart: Revenue Progression (65%) -->
+        <div class="analytics-card">
+          <div class="card-header-bar">
+            <h3>Revenue Progression</h3>
+            <span class="t-label">Weekly slot volume (RM)</span>
+          </div>
+          <div class="chart-canvas-container">
+            <canvas id="revenue-area-chart"></canvas>
+          </div>
+        </div>
+        
+        <!-- Doughnut Chart: Barber allocation rates (35%) -->
+        <div class="analytics-card">
+          <div class="card-header-bar">
+            <h3>Barber Workload Share</h3>
+            <span class="t-label">Active staff shares</span>
+          </div>
+          <div class="chart-canvas-container">
+            <canvas id="staff-doughnut-chart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Database Table Grid -->
+      <section class="bookings-control-card">
+        
+        <div class="table-toolbar">
+          <div class="toolbar-search-wrapper">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="bookings-search-input" placeholder="Search client, ID, barber, or services..." oninput="handleSearchFilterInput()">
+          </div>
+          
+          <div class="toolbar-filters">
+            <div class="range-filter-tabs">
+              <button type="button" class="tab-filter-btn" onclick="switchDateRangeFilter(30)">30 Days</button>
+              <button type="button" class="tab-filter-btn" onclick="switchDateRangeFilter(60)">60 Days</button>
+              <button type="button" class="tab-filter-btn active" onclick="switchDateRangeFilter(90)">90 Days</button>
+            </div>
+            
+            <button type="button" class="btn-export-csv" onclick="exportBookingsToCSV()"><i class="fa-solid fa-file-csv"></i> Export CSV</button>
+          </div>
+        </div>
+
+        <div class="table-responsive-wrapper">
+          <table class="luxury-table">
+            <thead>
+              <tr>
+                <th>Booking ID</th>
+                <th>Client Details</th>
+                <th>Service(s) Booked</th>
+                <th>Date & Moment</th>
+                <th>Staff Preferred</th>
+                <th>Est. Bill</th>
+                <th>Booking Status</th>
+                <th style="text-align: center;">Quick Action</th>
+              </tr>
+            </thead>
+            <tbody id="bookings-table-body">
+              <!-- Loading visual streams -->
+              <tr>
+                <td colspan="8" style="text-align: center; padding: 64px 0;">
+                  <div class="admin-table-spinner">
+                    <svg class="spinning-loader" width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2.5" stroke-dasharray="31" stroke-dashoffset="10"/>
+                    </svg>
+                    <p style="margin-top: 16px; font-family: 'Space Mono', monospace; font-size: 11px; color: var(--text-muted); text-transform: uppercase;">Streaming live bookings database...</p>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        
+      </section>
+
+    </main>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

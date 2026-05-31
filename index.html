@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gladiators Barbershop & Hair Studio | Penang's Premier Fade & Perm Specialist</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Penang's high-value street-culture barber & hair transformation studio in George Town. Specializing in low taper fades, burst fades, modern mullets, Korean perms, and Brazilian keratin repair. Book your slot on WhatsApp.">
+  <meta name="keywords" content="barber penang, best fade george town, hair perm penang, korean perm malaysia, keratin treatment penang, gladiators barbershop penang, street barber penang">
+  <meta name="author" content="Gladiators Studio">
+  
+  <!-- Open Graph / Social Media Metas -->
+  <meta property="og:title" content="Gladiators Barbershop & Hair Studio Penang">
+  <meta property="og:description" content="Get a premium fresh cut or complete hair transformation. High-value Korean perms, fades, and keratin treatments in George Town.">
+  <meta property="og:image" content="hero_bg.png">
+  <meta property="og:type" content="website">
+
+  <!-- Icons & Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════
+       DYNAMIC DUST & BARBER FLOATING BUBBLES
+       ════════════════════════════════════════ -->
+  <div class="bg-animation-container" id="barberBubblesContainer">
+    <!-- Barber icons dynamically generated and animated via script.js -->
+  </div>
+
+  <!-- ==========================================================================
+       HEADER / NAVIGATION
+       ========================================================================== -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        GLADIATORS <span>STUDIO</span>
+      </a>
+      
+      <nav class="nav-menu">
+        <ul class="nav-links">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#transformations">Transformations</a></li>
+          <li><a href="#barbers">Barbers</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="booking.html">Book Slot</a></li>
+          <li><a href="admin.html">Admin Portal</a></li>
+        </ul>
+      </nav>
+      
+      <div class="header-actions">
+        <!-- Live Operating Hours Status -->
+        <div class="live-status" id="liveStatusPill">
+          <span class="status-dot"></span>
+          <span id="liveStatusText">Checking hours...</span>
+        </div>
+        <a href="booking.html" class="btn btn-neon" style="padding: 10px 20px; font-size: 0.85rem;"><i class="fa-solid fa-calendar-days"></i> Book Slot</a>
+        <a href="admin.html" class="btn btn-outline" style="padding: 10px 15px; font-size: 0.85rem;" title="Admin Dashboard"><i class="fa-solid fa-gears"></i> Admin</a>
+      </div>
+
+      <button class="menu-toggle" aria-label="Toggle Navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       PROMOTION TICKER (MARQUEE)
+       ========================================================================== -->
+  <div class="promo-ticker" id="home">
+    <div class="ticker-wrap">
+      <div class="ticker-content" id="promoBannerText">
+        <span class="ticker-item"><i class="fas fa-bolt"></i> GET A FREE HAIRCUT WITH ANY CHEMICAL TREATMENT OR PERM! LIMITED SLOTS WEEKLY!</span>
+        <span class="ticker-item"><i class="fas fa-phone-alt"></i> CALL FOR SLOTS: +60 16-448 3954</span>
+        <span class="ticker-item"><i class="fas fa-map-marker-alt"></i> 72-A, JALAN BURMA, 10050 GEORGE TOWN, PENANG</span>
+        <!-- Repeat content for seamless loop scrolling width -->
+        <span class="ticker-item"><i class="fas fa-bolt"></i> GET A FREE HAIRCUT WITH ANY CHEMICAL TREATMENT OR PERM! LIMITED SLOTS WEEKLY!</span>
+        <span class="ticker-item"><i class="fas fa-phone-alt"></i> CALL FOR SLOTS: +60 16-448 3954</span>
+        <span class="ticker-item"><i class="fas fa-map-marker-alt"></i> 72-A, JALAN BURMA, 10050 GEORGE TOWN, PENANG</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       HERO SECTION
+       ========================================================================== -->
+  <section class="hero">
+    <div class="hero-bg" style="background-image: url('hero_bg.png');"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-glow"></div>
+    
+    <div class="container">
+      <div class="hero-content">
+        <div class="badge"><i class="fas fa-fire"></i> Penang George Town Vibe</div>
+        <h1 class="hero-title">
+          <span>AURA & STYLE</span>
+          <span class="grad-text">REINVENTED</span>
+        </h1>
+        <p class="hero-desc">
+          We don't just cut hair; we engineer identity, confidence, and street-relevant style. Gladiators is Penang's hybrid groom studio blending razor-sharp fades with high-value Korean perms and advanced hair recovery.
+        </p>
+        
+        <div class="hero-btns">
+          <a href="booking.html" class="btn btn-neon"><i class="fa-solid fa-calendar-check"></i> Book My Slot Now</a>
+          <a href="#services" class="btn btn-outline">Explore Treatments</a>
+        </div>
+        
+        <div class="hero-features">
+          <div class="feat-item">
+            <div class="feat-icon"><i class="fas fa-scissors"></i></div>
+            <div class="feat-text">
+              <h4>Modern Cuts</h4>
+              <p>Mullets, Bursts, Fades</p>
+            </div>
+          </div>
+          <div class="feat-item">
+            <div class="feat-icon"><i class="fas fa-flask"></i></div>
+            <div class="feat-text">
+              <h4>Chemical Lab</h4>
+              <p>Down-Perms & Keratin</p>
+            </div>
+          </div>
+          <div class="feat-item">
+            <div class="feat-icon"><i class="fas fa-heartbeat"></i></div>
+            <div class="feat-text">
+              <h4>Hair Recovery</h4>
+              <p>Fixing bleach damage</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Quick Promo Banner Box -->
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="hero-card-header">
+            <h3>Active Hype Deals</h3>
+            <p>Combine services in the custom package builder to unlock discounts</p>
+          </div>
+          <div class="hero-offer-list">
+            <div class="hero-offer-item">
+              <div class="hero-offer-left">
+                <h4>Fade + Deep Wash</h4>
+                <span>Signature Taper/Mid Fade</span>
+              </div>
+              <div class="hero-offer-right">
+                <span class="hero-price">RM35</span>
+              </div>
+            </div>
+            <div class="hero-offer-item">
+              <div class="hero-offer-left">
+                <h4>Korean Down-Perm</h4>
+                <span>Includes free haircut & wash</span>
+              </div>
+              <div class="hero-offer-right">
+                <span class="hero-price">RM150</span>
+                <span class="hero-price-orig">RM180</span>
+              </div>
+            </div>
+            <div class="hero-offer-item">
+              <div class="hero-offer-left">
+                <h4>Brazilian Keratin Repair</h4>
+                <span>Restructure bleach damage</span>
+              </div>
+              <div class="hero-offer-right">
+                <span class="hero-price">RM200</span>
+                <span class="hero-price-orig">RM250</span>
+              </div>
+            </div>
+          </div>
+          <a href="booking.html" class="btn btn-outline" style="width: 100%; margin-top: 24px; font-size: 0.85rem;"><i class="fa-solid fa-wand-magic-sparkles"></i> Customize Package</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       SERVICES CATALOG (HIGHLIGHTS ONLY)
+       ========================================================================== -->
+  <section class="services-section section-padding" id="services">
+    <div class="container">
+      <div class="sec-header">
+        <div class="badge">The Studio Menu</div>
+        <h2 class="sec-title">Barbering & <span class="text-neon">Chemical Lab</span></h2>
+        <p class="sec-desc">
+          Structured grooming for young minds. From low-friction fresh fades to premium high-margin perms, straightening, and deep fiber recovery.
+        </p>
+      </div>
+
+      <!-- Filter Controls -->
+      <div class="filter-container">
+        <button class="filter-btn active" data-filter="all">All Services</button>
+        <button class="filter-btn" data-filter="haircuts">Signature Cuts</button>
+        <button class="filter-btn" data-filter="chemical">Chemical & Perms</button>
+        <button class="filter-btn" data-filter="treatments">Hair Recovery</button>
+        <button class="filter-btn" data-filter="packages">Value Bundles</button>
+      </div>
+
+      <!-- Dynamic Cards Grid -->
+      <div class="services-grid" id="servicesGrid">
+        <!-- Rendered dynamically by script.js -->
+      </div>
+      
+      <div style="text-align: center; margin-top: 48px;">
+        <a href="booking.html" class="btn btn-neon"><i class="fa-solid fa-cart-shopping"></i> Build Package & Select Barber</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       BEFORE / AFTER DRAG SLIDER
+       ========================================================================== -->
+  <section class="slider-section section-padding" id="transformations">
+    <div class="container">
+      <div class="slider-container">
+        <!-- Visual slider frame -->
+        <div class="slider-visual" id="sliderVisual">
+          <!-- After State -->
+          <img src="after_hair.png" alt="Korean Texture Perm after treatment" class="slider-img slider-img-after">
+          <span class="slider-label slider-label-after">After Treatment</span>
+          
+          <!-- Before State (Clipped) -->
+          <div class="slider-img-before" id="sliderBefore" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden;">
+            <img src="before_hair.png" alt="Flat damaged hair before treatment" class="slider-img" style="width: 100%; height: 100%;">
+          </div>
+          <span class="slider-label slider-label-before">Before (Dry / Flat)</span>
+          
+          <!-- Interactive Handle -->
+          <div class="slider-handle" id="sliderHandle">
+            <div class="slider-button">
+              <i class="fas fa-arrows-alt-h"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Text copy -->
+        <div class="slider-info">
+          <div class="badge"><i class="fas fa-magic"></i> The Magic Formula</div>
+          <h3>Dry, Flat Hair?<br>We have <span class="text-neon">The Cure</span></h3>
+          <p>
+            Chemical treatments are not just for salons. Our specialists fix damaged hair follicles caused by heavy bleach, and reshape flat structures into premium, highly texturized, natural flows. 
+          </p>
+          
+          <ul class="trans-bullets">
+            <li class="trans-bullet-item">
+              <div class="trans-bullet-icon"><i class="fas fa-check"></i></div>
+              <div class="trans-bullet-text">
+                <h4>Korean Down-Perm Tech</h4>
+                <p>Flattens stubborn puffed side-hair while boosting volume at the crown.</p>
+              </div>
+            </li>
+            <li class="trans-bullet-item">
+              <div class="trans-bullet-icon"><i class="fas fa-check"></i></div>
+              <div class="trans-bullet-text">
+                <h4>Brazilian Keratin Solution</h4>
+                <p>Fills structural gaps in bleached strands, returning deep shine and texture.</p>
+              </div>
+            </li>
+            <li class="trans-bullet-item">
+              <div class="trans-bullet-icon"><i class="fas fa-check"></i></div>
+              <div class="trans-bullet-text">
+                <h4>Fade Contrast Detailing</h4>
+                <p>Crispy clean tapers that contrast perfectly with messy/wavy top styling.</p>
+              </div>
+            </li>
+          </ul>
+
+          <a href="booking.html" class="btn btn-neon"><i class="fa-solid fa-wand-magic-sparkles"></i> Try A Transformation Combo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       MEET THE BARBERS
+       ========================================================================== -->
+  <section class="barbers-section section-padding" id="barbers">
+    <div class="container">
+      <div class="sec-header">
+        <div class="badge">The Gladiators Team</div>
+        <h2 class="sec-title">Meet the <span class="text-neon">Craft Specialists</span></h2>
+        <p class="sec-desc">
+          We don't hide behind a corporate logo. Here is our crew of highly specialized local barbers who build custom styles tailored exactly to your aura.
+        </p>
+      </div>
+
+      <div class="barbers-grid">
+        <!-- Barber 1 -->
+        <div class="barber-card">
+          <div class="barber-img-box">
+            <div style="width: 100%; height: 100%; background: #15151A; display:flex; align-items:center; justify-content:center;">
+              <i class="fas fa-user-ninja" style="font-size: 5rem; color: var(--border-glass);"></i>
+            </div>
+            <div class="barber-overlay"></div>
+            <span class="badge barber-badge">Iman</span>
+          </div>
+          <div class="barber-info">
+            <span class="barber-title">Fade & Mullet Master</span>
+            <h3 class="barber-name">Iman</h3>
+            <p class="barber-bio">Known for seamless tapers and sharp burst fades. If you want a modern texture mullet that pops on TikTok, book Iman.</p>
+            <div class="barber-schedule">
+              <i class="far fa-clock"></i> <span>Tue - Sun: 11:00 AM - 9:00 PM</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barber 2 -->
+        <div class="barber-card">
+          <div class="barber-img-box">
+            <div style="width: 100%; height: 100%; background: #15151A; display:flex; align-items:center; justify-content:center;">
+              <i class="fas fa-user-astronaut" style="font-size: 5rem; color: var(--border-glass);"></i>
+            </div>
+            <div class="barber-overlay"></div>
+            <span class="badge barber-badge" style="background:rgba(255,157,0,0.1); border-color:var(--gold); color:var(--gold);">Syuk</span>
+          </div>
+          <div class="barber-info">
+            <span class="barber-title" style="color:var(--gold);">Chemistry Perm Guru</span>
+            <h3 class="barber-name">Syuk</h3>
+            <p class="barber-bio">Penang's premier specialist in Korean texture down-perms and advanced keratin restructuring for damaged fibers.</p>
+            <div class="barber-schedule">
+              <i class="far fa-clock"></i> <span>Mon - Sat: 11:00 AM - 9:00 PM</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barber 3 -->
+        <div class="barber-card">
+          <div class="barber-img-box">
+            <div style="width: 100%; height: 100%; background: #15151A; display:flex; align-items:center; justify-content:center;">
+              <i class="fas fa-user-secret" style="font-size: 5rem; color: var(--border-glass);"></i>
+            </div>
+            <div class="barber-overlay"></div>
+            <span class="badge barber-badge">Izz</span>
+          </div>
+          <div class="barber-info">
+            <span class="barber-title">Ink & Line Art Specialist</span>
+            <h3 class="barber-name">Izz</h3>
+            <p class="barber-bio">Our dedicated designer for custom hair tattoos, razored geometric slits, and crisp street edge line alignments.</p>
+            <div class="barber-schedule">
+              <i class="far fa-clock"></i> <span>Mon - Sun: 1:00 PM - 9:00 PM</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barber 4 -->
+        <div class="barber-card">
+          <div class="barber-img-box">
+            <div style="width: 100%; height: 100%; background: #15151A; display:flex; align-items:center; justify-content:center;">
+              <i class="fas fa-user-tie" style="font-size: 5rem; color: var(--border-glass);"></i>
+            </div>
+            <div class="barber-overlay"></div>
+            <span class="badge barber-badge">Iwan</span>
+          </div>
+          <div class="barber-info">
+            <span class="barber-title">Color & Dye Guru</span>
+            <h3 class="barber-name">Iwan</h3>
+            <p class="barber-bio">Specializes in intense high-bleach toning, ash grays, white platinums, and vibrant neon colors without burning your scalp.</p>
+            <div class="barber-schedule">
+              <i class="far fa-clock"></i> <span>Thu - Tue: 11:00 AM - 9:00 PM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       REVIEWS / TESTIMONIALS
+       ========================================================================== -->
+  <section class="reviews-section section-padding">
+    <div class="container">
+      <div class="sec-header">
+        <div class="badge">Client Love</div>
+        <h2 class="sec-title">What the <span class="text-neon">Penang Crowd Says</span></h2>
+        <p class="sec-desc">
+          Real feedback from guys who transformed their flat hair or crispy bleach jobs into high-definition street statements.
+        </p>
+      </div>
+
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="review-text">
+            "First time trying a Korean Down-Perm here. My side hair used to spike out crazy, but Syuk flattened it perfectly. Got a free haircut too! Absolute value for money in George Town."
+          </p>
+          <div class="review-author">
+            <div class="review-avatar">CH</div>
+            <div class="author-info">
+              <h4>Calvin Ho</h4>
+              <p>Verified Client &bull; Bayan Lepas</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="review-text">
+            "Iman cuts the cleanest modern mullet in Penang, hands down. The fade transition is flawless. Love the dark street studio vibe, nice music, and they give free washes with every cut!"
+          </p>
+          <div class="review-author">
+            <div class="review-avatar">AF</div>
+            <div class="author-info">
+              <h4>Amirul Faiz</h4>
+              <p>Verified Client &bull; George Town</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="review-text">
+            "Bleached my hair twice elsewhere and it felt like dry grass. I did the Brazilian Keratin Treatment with Iwan here, and it recovered completely. Smooth and shiny. Super professional service!"
+          </p>
+          <div class="review-author">
+            <div class="review-avatar">KL</div>
+            <div class="author-info">
+              <h4>Kev Lim</h4>
+              <p>Verified Client &bull; Gurney</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       FAQ ACCORDION
+       ========================================================================== -->
+  <section class="faq-section section-padding" id="faq">
+    <div class="container">
+      <div class="sec-header">
+        <div class="badge">Help Desk</div>
+        <h2 class="sec-title">Common <span class="text-neon">Questions</span></h2>
+        <p class="sec-desc">
+          Everything you need to know about perms, treatments, bookings, and walk-in rules in our George Town studio.
+        </p>
+      </div>
+
+      <div class="faq-container">
+        <div class="faq-item active">
+          <button class="faq-header">
+            How long does a Korean Down-Perm last?
+            <i class="fas fa-chevron-down faq-icon"></i>
+          </button>
+          <div class="faq-content">
+            <p>
+              Typically, a down-perm lasts about 4 to 6 weeks, depending on how fast your hair grows. As your roots grow out, the natural spiked or puffed texture will return, which is when we recommend booking a root touch-up.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-header">
+            Is the haircut really free with chemical services?
+            <i class="fas fa-chevron-down faq-icon"></i>
+          </button>
+          <div class="faq-content">
+            <p>
+              Yes! Under our current promo rules, if you select any high-value chemical or transformation service (like Korean Perms, Brazilian Keratin, or Custom Colouring), you qualify for a free signature fade/haircut. The pricing calculator applies this deduction automatically!
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-header">
+            Do you accept walk-ins, or is it booking only?
+            <i class="fas fa-chevron-down faq-icon"></i>
+          </button>
+          <div class="faq-content">
+            <p>
+              We welcome walk-ins, but we highly recommend booking in advance, especially for complex chemical perms or keratin treatments which take 2 to 3 hours. Booking online ensures seat availability with your preferred barber.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-header">
+            Will bleaching damage my hair completely?
+            <i class="fas fa-chevron-down faq-icon"></i>
+          </button>
+          <div class="faq-content">
+            <p>
+              Our color guru Iwan uses scalp-protection oils and high-grade organic developer formulas to minimize structural breakage. If your hair is already dry, we recommend scheduling our Brazilian Keratin treatment immediately after coloring to seal the cuticle and preserve texture.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       FOOTER & MAP
+       ========================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Info Column -->
+        <div class="footer-info">
+          <h4>GLADIATORS <span class="text-neon">STUDIO</span></h4>
+          <p>
+            Street style grooming, sharp taper fades, and advanced chemical hair transformations in George Town, Penang.
+          </p>
+          <div class="footer-socials">
+            <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            <a href="#" class="social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://wa.me/60164483954" class="social-icon" aria-label="WhatsApp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <!-- Hours Column -->
+        <div class="footer-hours">
+          <h4>Studio Hours</h4>
+          <ul class="hours-list">
+            <li><span class="hours-day">Monday - Saturday</span> <span class="hours-time">11:00 AM - 9:00 PM</span></li>
+            <li><span class="hours-day">Sunday</span> <span class="hours-time">11:00 AM - 7:00 PM</span></li>
+            <li style="border-top:1px solid rgba(255,255,255,0.05); padding-top:10px;"><span class="hours-day">Location</span> <span class="hours-time text-neon" id="footerAddress">72-A, Jalan Burma, George Town</span></li>
+          </ul>
+        </div>
+
+        <!-- Map Column -->
+        <div class="footer-map-container">
+          <h4>Find Our Studio</h4>
+          <div class="footer-map">
+            <div class="map-placeholder-content">
+              <i class="fas fa-map-marked-alt"></i>
+              <h5>Burmah Road, George Town</h5>
+              <p>Opposite Penang Plaza, next to trendy street-cafes.</p>
+              <a href="https://maps.google.com/?q=72-A,+Jalan+Burma,+10050+George+Town,+Penang,+Malaysia" target="_blank" class="btn btn-outline btn-map-link">
+                Get Directions <i class="fas fa-external-link-alt"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Legal Bottom -->
+      <div class="footer-bottom">
+        <p>&copy; 2026 Gladiators Barbershop & Studio Penang. All rights reserved.</p>
+        <p>Built with ❤️ for Penang's Street Culture &bull; <a href="admin.html" class="text-neon" style="text-decoration:none;"><i class="fa-solid fa-toolbox"></i> Owner Control Panel</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>
